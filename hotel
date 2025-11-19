@@ -1,0 +1,24 @@
+import sys
+
+# Check if all required arguments are provided
+if len(sys.argv) != 5:
+    print("Usage: python booking.py <hotel_name> <number_of_days> <room_type> <number_of_guests>")
+    sys.exit(1)
+
+# Extract arguments
+hotel_name = sys.argv[1]
+try:
+    number_of_days = int(sys.argv[2])
+    room_type = sys.argv[3]
+    number_of_guests = int(sys.argv[4])
+except ValueError:
+    print("Error: number_of_days and number_of_guests must be integers.")
+    sys.exit(1)
+
+# Print booking summary
+print("\n--- Booking Summary ---")
+print(f"Hotel Name      : {hotel_name}")
+print(f"Number of Days  : {number_of_days}")
+print(f"Room Type       : {room_type}")
+print(f"Number of Guests: {number_of_guests}")
+print("------------------------")
